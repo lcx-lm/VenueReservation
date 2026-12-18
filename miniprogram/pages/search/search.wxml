@@ -1,0 +1,77 @@
+<!--pages/search/search.wxml-->
+<view class="search-page">
+  <view class="search-head">
+    <view class="search-box">
+      <view class="search-icon"></view>
+      <input
+        class="search-input"
+        value="{{keyword}}"
+        focus
+        placeholder="搜索场馆、位置或设施"
+        placeholder-class="search-placeholder"
+        confirm-type="search"
+        bindinput="onInput"
+      />
+      <view wx:if="{{keyword}}" class="search-clear" catchtap="clearKeyword">清除</view>
+    </view>
+  </view>
+
+  <view class="result-summary">
+    <text wx:if="{{keyword}}">找到 <text class="summary-num">{{total}}</text> 个相关空间</text>
+    <text wx:else>全部开放空间 <text class="summary-num">{{total}}</text> 个</text>
+    <text class="summary-date">{{todayLabel}}</text>
+  </view>
+
+  <view wx:if="{{loadError}}" class="occupancy-error">
+    <text>今日占用情况加载失败，可约时段可能不准确</text>
+    <text class="occupancy-retry" bindtap="retryOccupancy">重试</text>
+  </view>
+
+  <view wx:if="{{!keyword || !total}}" class="hot-block">
+    <view class="hot-title">热门搜索</view>
+    <view class="hot-list">
+      <view
+        wx:for="{{hotKeywords}}"
+        wx:key="*this"
+        class="hot-chip"
+        data-kw="{{item}}"
+        bindtap="tapHotKeyword"
+      >{{item}}</view>
+    </view>
+  </view>
+
+  <view wx:if="{{total}}" class="result-list">
+    <view
+      wx:for="{{results}}"
+      wx:key="id"
+      class="result-card surface-card"
+      data-id="{{item.id}}"
+      bindtap="goDetail"
+      hover-class="result-hover"
+    >
+      <view class="result-image-wrap">
+        <image class="result-image" src="{{item.image}}" mode="aspectFill"></image>
+        <view class="result-open {{item.isOpen ? '' : 'closed'}}">{{item.openText}}</view>
+      </view>
+      <view class="result-body">
+        <view class="result-top">
+          <text class="result-name">{{item.name}}</text>
+          <text class="result-category">{{item.categoryLabel}}</text>
+        </view>
+        <view class="result-location">{{item.location}}</view>
+        <view class="result-meta">
+          <text>{{item.openRange}}</text>
+          <text>限 {{item.maxCapacity}} 人</text>
+        </view>
+        <view class="result-avail">{{loadError ? '占用情况加载失败，以详情页为准' : item.availText}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:else class="search-empty">
+    <view class="empty-symbol">?</view>
+    <view class="empty-title">没有找到「{{keyword}}」相关空间</view>
+    <view class="empty-desc">试试场馆名、位置或设施，例如「图书馆」「投影」</view>
+    <view class="empty-btn" bindtap="clearKeyword">查看全部空间</view>
+  </view>
+</view>

@@ -1,0 +1,45 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/my/my",
+    "pages/detail/detail",
+    "pages/booking/booking",
+    "pages/search/search",
+    "pages/verify/verify",
+    "pages/penalty/penalty",
+    "pages/notice/notice",
+    "pages/notice-detail/notice-detail",
+    "pages/voucher/voucher"
+  ],
+  "window": {
+    "backgroundColor": "#F7F6F2",
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#123B36",
+    "navigationBarTitleText": "校园空间预约",
+    "navigationBarTextStyle": "white"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#8A948F",
+    "selectedColor": "#123B36",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "空间预约",
+        "iconPath": "images/icons/home.png",
+        "selectedIconPath": "images/icons/home-active.png"
+      },
+      {
+        "pagePath": "pages/my/my",
+        "text": "我的预约",
+        "iconPath": "images/icons/usercenter.png",
+        "selectedIconPath": "images/icons/usercenter-active.png"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json",
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents"
+}

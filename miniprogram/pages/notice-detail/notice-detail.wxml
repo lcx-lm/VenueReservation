@@ -1,0 +1,25 @@
+<!--pages/notice-detail/notice-detail.wxml-->
+<view class="detail-page">
+  <block wx:if="{{notice}}">
+    <view class="detail-card">
+      <view class="detail-tag tag-{{notice.type}}">{{notice.typeLabel}}</view>
+      <view class="detail-title">{{notice.title}}</view>
+      <view class="detail-meta">
+        <text class="detail-time">发布时间 {{notice.time}}</text>
+        <text class="detail-source">场馆管理端</text>
+      </view>
+      <view class="detail-divider"></view>
+      <view class="detail-body">
+        <view wx:for="{{paragraphs}}" wx:key="*this" class="detail-para">{{item}}</view>
+      </view>
+    </view>
+
+    <view class="detail-foot">本通知面向全部用户展示，已读状态仅保存在本机</view>
+  </block>
+
+  <view wx:else class="detail-empty">
+    <view class="detail-empty-title">通知不存在或已撤回</view>
+    <view class="detail-empty-desc">请返回通知中心查看其他通知</view>
+    <view class="detail-back" bindtap="goBack">返回通知中心</view>
+  </view>
+</view>

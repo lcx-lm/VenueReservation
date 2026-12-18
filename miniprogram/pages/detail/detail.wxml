@@ -1,0 +1,134 @@
+<!--pages/detail/detail.wxml-->
+<view class="detail-page" wx:if="{{venue}}">
+  <view class="detail-hero">
+    <image class="detail-image" src="{{venue.image}}" mode="aspectFill"></image>
+    <view class="detail-shade"></view>
+    <view class="hero-category">{{venue.categoryLabel}}</view>
+    <view class="hero-copy">
+      <view class="hero-name">{{venue.name}}</view>
+      <view class="hero-location">{{venue.location}}</view>
+    </view>
+  </view>
+
+  <view class="detail-content">
+    <view class="summary-card surface-card">
+      <view class="summary-grid">
+        <view class="summary-item">
+          <text class="summary-label">容纳人数</text>
+          <text class="summary-value">{{venue.capacity}}</text>
+        </view>
+        <view class="summary-item">
+          <text class="summary-label">开放时间</text>
+          <text class="summary-value summary-time">{{venue.openStart}}-{{venue.openEnd}}</text>
+        </view>
+        <view class="summary-item">
+          <text class="summary-label">单次最长</text>
+          <text class="summary-value">{{venue.singleMaxHours}} 小时</text>
+        </view>
+      </view>
+      <view class="venue-desc">{{venue.desc}}</view>
+      <view class="facility-row">
+        <text wx:for="{{venue.facilities}}" wx:key="*this" class="facility-chip">{{item}}</text>
+      </view>
+    </view>
+
+    <view class="booking-card surface-card">
+      <view class="step-heading">
+        <text class="step-number">01</text>
+        <view>
+          <view class="step-title">选择使用日期</view>
+          <view class="step-caption">可预约今天起的空间时段</view>
+        </view>
+      </view>
+
+      <scroll-view scroll-x class="date-scroll" enhanced show-scrollbar="{{false}}">
+        <view class="date-row">
+          <view
+            wx:for="{{dateOptions}}"
+            wx:key="date"
+            class="date-option {{date === item.date ? 'active' : ''}}"
+            data-date="{{item.date}}"
+            bindtap="selectDate"
+          >
+            <text class="date-week">{{item.week}}</text>
+            <text class="date-day">{{item.day}}</text>
+            <text class="date-month">{{item.month}}</text>
+          </view>
+          <picker mode="date" value="{{date}}" start="{{minDate}}" bindchange="onDateChange">
+            <view class="date-option date-more">
+              <text class="date-more-icon">+</text>
+              <text class="date-week">更多日期</text>
+            </view>
+          </picker>
+        </view>
+      </scroll-view>
+    </view>
+
+    <view class="booking-card surface-card">
+      <view class="step-heading">
+        <text class="step-number">02</text>
+        <view>
+          <view class="step-title">选择连续时段</view>
+          <view class="step-caption">点击起止时段，自动选中中间时间</view>
+        </view>
+      </view>
+
+      <view class="slot-legend">
+        <view class="legend-item"><view class="legend-dot available"></view>可预约</view>
+        <view class="legend-item"><view class="legend-dot selected"></view>已选择</view>
+        <view class="legend-item"><view class="legend-dot booked"></view>已满</view>
+        <view class="legend-item"><view class="legend-dot past"></view>已过</view>
+      </view>
+
+      <view wx:if="{{loadError}}" class="slot-error">
+        <view class="error-title">时段暂时无法加载</view>
+        <view class="error-desc">请检查网络或云开发环境后重试</view>
+        <button class="retry-button" bindtap="retrySlots">重新加载</button>
+      </view>
+
+      <view wx:elif="{{slots.length}}" class="slot-grid">
+        <view
+          wx:for="{{slots}}"
+          wx:key="label"
+          class="slot-item {{item.selected ? 'selected' : ''}} {{item.past ? 'past' : (item.booked ? 'booked' : '')}}"
+          data-label="{{item.label}}"
+          bindtap="selectSlot"
+        >
+          <text class="slot-time">{{item.label}}</text>
+          <text class="slot-status">{{item.selected ? '已选择' : item.statusText}}</text>
+        </view>
+      </view>
+      <view class="slot-hint">再次点击已选时段可清空；单次最长 {{maxHours}} 小时</view>
+    </view>
+
+    <view class="rules-card">
+      <view class="rules-title">预约须知</view>
+      <view class="rule-row">
+        <text class="rule-index">01</text>
+        <text class="rule-text">开始前 {{checkInGraceBefore}} 分钟可签到，开始后 {{noShowReleaseAfter}} 分钟未签到将自动释放。</text>
+      </view>
+      <view class="rule-row">
+        <text class="rule-index">02</text>
+        <text class="rule-text">距开始不足 {{latestCancelHours}} 小时取消会记录临近取消；开始后不可取消。</text>
+      </view>
+      <view class="rule-row">
+        <text class="rule-index">03</text>
+        <text class="rule-text">每个使用日期最多预约 {{dailyMaxCount}} 次：取消预约返还次数（同一使用日期最多取消 {{dailyCancelMax}} 次），超时未签到释放与使用完成不返还。</text>
+      </view>
+      <view class="rule-row">
+        <text class="rule-index">04</text>
+        <text class="rule-text">共享场馆按参与人数累计占用，满员后不可预约；独占场馆同一时段仅可预约一场。</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="bottom-space"></view>
+  <view class="booking-bar">
+    <view class="booking-summary">
+      <view class="summary-date">{{dateText}} · {{date}}</view>
+      <view wx:if="{{rangeText}}" class="summary-range">{{rangeText}} <text>{{duration}} 小时</text></view>
+      <view wx:else class="summary-placeholder">选择日期与连续时段</view>
+    </view>
+    <button class="booking-submit" bindtap="goBooking">下一步 <text>→</text></button>
+  </view>
+</view>

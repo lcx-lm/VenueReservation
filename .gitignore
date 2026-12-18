@@ -1,0 +1,9 @@
+# 本机 / IDE / 测试产物，不随仓库提交
+project.private.config.json
+.trae/
+.workbuddy/
+.screenshots/
+node_modules/
+miniprogram_npm/
+.DS_Store
+*.log

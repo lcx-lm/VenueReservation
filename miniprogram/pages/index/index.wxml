@@ -1,0 +1,241 @@
+<!--pages/index/index.wxml-->
+<view class="index-page">
+  <view class="index-hero">
+    <view class="court-line court-line-one"></view>
+    <view class="court-line court-line-two"></view>
+    <view class="hero-orb"></view>
+    <view class="hero-eyebrow">CAMPUS SPACE · 校园空间</view>
+
+    <view class="hero-bell" catchtap="goNotice">
+      <view class="bell-body"></view>
+      <view class="bell-clapper"></view>
+      <view wx:if="{{unreadCount > 0}}" class="bell-badge">{{unreadCount > 99 ? '99+' : unreadCount}}</view>
+    </view>
+
+    <view class="hero-title">预订一片空间</view>
+    <view class="hero-title hero-title-accent">装下每种可能</view>
+    <view class="hero-date">{{todayLabel}}</view>
+
+    <view class="hero-stats">
+      <view class="hero-stat">
+        <text class="stat-number">{{allVenues.length}}</text>
+        <text class="stat-label">开放空间</text>
+      </view>
+      <view class="hero-stat">
+        <text class="stat-number">{{categoryCount}}</text>
+        <text class="stat-label">空间类型</text>
+      </view>
+      <view class="hero-stat">
+        <text class="stat-number">1h</text>
+        <text class="stat-label">灵活起约</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="index-content">
+    <view wx:if="{{needVerify}}" class="verify-banner" bindtap="goVerify">
+      <view class="verify-banner-icon">证</view>
+      <view class="verify-banner-main">
+        <view class="verify-banner-title">完成校园身份认证</view>
+        <view class="verify-banner-desc">认证后可签到、查看违约记录与预约凭证</view>
+      </view>
+      <view class="verify-banner-arrow">›</view>
+    </view>
+
+    <view class="search-panel surface-card" bindtap="goSearch" hover-class="search-panel-hover">
+      <view class="search-icon"></view>
+      <view class="search-entry">搜索场馆、位置或设施</view>
+      <view class="search-enter">搜索</view>
+    </view>
+
+    <!-- 今日预约：仅展示本人今日待使用预约 -->
+    <view class="today-card surface-card" bindtap="viewTodayBooking">
+      <view class="today-card-head">
+        <view class="today-card-title">
+          <view class="today-dot"></view>今日预约
+        </view>
+        <text wx:if="{{hasToday}}" class="today-card-action">查看 →</text>
+      </view>
+      <block wx:if="{{hasToday}}">
+        <view class="today-venue">{{todayBooking.venueName}}</view>
+        <view class="today-meta">
+          <text class="today-time">{{todayBooking.startTime}}-{{todayBooking.endTime}}</text>
+          <text class="today-purpose">{{todayBooking.purpose || '未填写用途'}}</text>
+          <text wx:if="{{todayBooking.status === 'using'}}" class="today-using">使用中</text>
+        </view>
+      </block>
+      <view wx:else class="today-empty">
+        <text>今日暂无预约</text>
+        <view class="today-empty-btn" catchtap="scrollToList">去看看可约空间</view>
+      </view>
+    </view>
+
+    <!-- 快捷入口：纯导航，不造假功能 -->
+    <view class="shortcut-grid">
+      <view class="shortcut-item" bindtap="scrollToList">
+        <view class="shortcut-icon shortcut-green">空</view>
+        <text class="shortcut-label">全部空间</text>
+      </view>
+      <view class="shortcut-item" bindtap="goMy">
+        <view class="shortcut-icon shortcut-blue">单</view>
+        <text class="shortcut-label">我的预约</text>
+      </view>
+      <view class="shortcut-item" bindtap="showRules">
+        <view class="shortcut-icon shortcut-orange">规</view>
+        <text class="shortcut-label">预约规则</text>
+      </view>
+    </view>
+
+    <view wx:if="{{featuredVenue}}" class="featured-section">
+      <view class="section-heading">
+        <text class="section-title">今日推荐</text>
+        <text class="section-caption">{{featuredVenue.categoryLabel}}</text>
+      </view>
+      <view
+        class="featured-card"
+        data-id="{{featuredVenue.id}}"
+        bindtap="goDetail"
+        hover-class="venue-card-hover"
+      >
+        <image class="featured-image" src="{{featuredVenue.image}}" mode="aspectFill"></image>
+        <view class="featured-shade"></view>
+        <view class="featured-badge">TODAY PICK</view>
+        <view class="featured-info">
+          <view class="featured-open {{featuredVenue.isOpen ? '' : 'closed'}}">{{featuredVenue.openText}}</view>
+          <view class="featured-name">{{featuredVenue.name}}</view>
+          <view class="featured-desc">{{featuredVenue.location}} · {{featuredVenue.availShortText}}</view>
+          <view class="featured-action">立即预约<text>→</text></view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 下拉筛选栏：区域 / 类型 / 排序，下滑时吸顶 -->
+    <view class="filter-bar">
+      <view class="filter-bar-row">
+        <view
+          class="filter-trigger {{activeRegion !== 'all' ? 'on' : ''}}"
+          data-panel="region"
+          bindtap="togglePanel"
+        >
+          <text>{{regionLabel}}</text>
+          <text class="trigger-arrow {{openPanel === 'region' ? 'up' : ''}}">▾</text>
+        </view>
+        <view
+          class="filter-trigger {{activeCategory !== 'all' ? 'on' : ''}}"
+          data-panel="category"
+          bindtap="togglePanel"
+        >
+          <text>{{categoryLabel}}</text>
+          <text class="trigger-arrow {{openPanel === 'category' ? 'up' : ''}}">▾</text>
+        </view>
+        <view
+          class="filter-trigger {{activeSort !== 'recommend' ? 'on' : ''}}"
+          data-panel="sort"
+          bindtap="togglePanel"
+        >
+          <text>{{sortLabel}}</text>
+          <text class="trigger-arrow {{openPanel === 'sort' ? 'up' : ''}}">▾</text>
+        </view>
+        <text wx:if="{{!isDefaultView}}" class="filter-reset" bindtap="resetFilters">重置</text>
+      </view>
+
+      <view wx:if="{{openPanel === 'region'}}" class="filter-panel">
+        <view
+          wx:for="{{regions}}"
+          wx:key="key"
+          class="filter-option {{activeRegion === item.key ? 'on' : ''}}"
+          data-key="{{item.key}}"
+          bindtap="selectRegion"
+        >
+          <text>{{item.label}}</text>
+          <text wx:if="{{activeRegion === item.key}}" class="option-tick">✓</text>
+        </view>
+      </view>
+
+      <view wx:if="{{openPanel === 'category'}}" class="filter-panel">
+        <view
+          wx:for="{{categories}}"
+          wx:key="key"
+          class="filter-option {{activeCategory === item.key ? 'on' : ''}}"
+          data-key="{{item.key}}"
+          bindtap="selectCategory"
+        >
+          <text>{{item.label}}</text>
+          <text wx:if="{{activeCategory === item.key}}" class="option-tick">✓</text>
+        </view>
+      </view>
+
+      <view wx:if="{{openPanel === 'sort'}}" class="filter-panel">
+        <view
+          wx:for="{{sorts}}"
+          wx:key="key"
+          class="filter-option {{activeSort === item.key ? 'on' : ''}}"
+          data-key="{{item.key}}"
+          bindtap="selectSort"
+        >
+          <text>{{item.label}}</text>
+          <text wx:if="{{activeSort === item.key}}" class="option-tick">✓</text>
+        </view>
+      </view>
+    </view>
+    <view wx:if="{{openPanel}}" class="filter-mask" bindtap="closePanel"></view>
+
+    <view class="list-section" id="venueList">
+      <view class="section-heading">
+        <text class="section-title">{{isDefaultView ? '全部空间' : '筛选结果'}}</text>
+        <text class="section-caption">{{filteredVenues.length}} 个空间</text>
+      </view>
+
+      <view wx:if="{{occupancyError}}" class="occupancy-error">
+        <text>今日占用情况加载失败，可选时段可能不准确</text>
+        <text class="occupancy-retry" bindtap="retryOccupancy">重试</text>
+      </view>
+
+      <view wx:if="{{filteredVenues.length}}" class="venue-grid">
+        <view
+          wx:for="{{filteredVenues}}"
+          wx:key="id"
+          class="venue-card surface-card"
+          data-id="{{item.id}}"
+          bindtap="goDetail"
+          hover-class="venue-card-hover"
+        >
+          <view class="venue-image-wrap">
+            <image class="venue-image" src="{{item.image}}" mode="aspectFill"></image>
+            <view class="open-badge {{item.isOpen ? '' : 'closed'}}">
+              <view class="open-dot"></view>{{item.openText}}
+            </view>
+          </view>
+          <view class="venue-body">
+            <view class="venue-category">{{item.categoryLabel}}</view>
+            <view class="venue-name">{{item.name}}</view>
+            <view class="venue-location">{{item.location}}</view>
+            <view class="venue-avail">
+              <view class="avail-bar">
+                <view class="avail-fill {{item.availableSlots === 0 ? 'full' : ''}}" style="width: {{item.progressPercent}}%"></view>
+              </view>
+              <text class="avail-text">{{item.availText}}</text>
+            </view>
+            <view class="venue-info-bar">
+              <text class="info-item">{{item.openStart}}-{{item.openEnd}}</text>
+              <text class="info-item">限 {{item.maxCapacity}} 人</text>
+            </view>
+            <view class="venue-footer">
+              <text>查看时段</text>
+              <view class="round-arrow">→</view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view wx:else class="empty-panel">
+        <view class="empty-symbol">!</view>
+        <view class="empty-title">没有找到匹配的空间</view>
+        <view class="empty-desc">换个关键词，或放宽区域与类型筛选</view>
+        <button class="reset-button" bindtap="resetFilters">查看全部空间</button>
+      </view>
+    </view>
+
+    <view class="page-footnote">CAMPUS SPACE · 让每一次预约都简单清晰</view>
+  </view>
+</view>

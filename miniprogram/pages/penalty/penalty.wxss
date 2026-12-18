@@ -1,0 +1,190 @@
+/* pages/penalty/penalty.wxss */
+page {
+  background: #f7f6f2;
+}
+
+.penalty-page {
+  min-height: 100vh;
+  padding: 32rpx 32rpx 60rpx;
+  box-sizing: border-box;
+}
+
+.status-card {
+  padding: 36rpx 32rpx;
+  color: #ffffff;
+  background: linear-gradient(135deg, #2f6f5c, #3d8b70);
+  border-radius: 28rpx;
+  box-shadow: 0 16rpx 40rpx rgba(47, 111, 92, 0.22);
+}
+
+.status-card.limited {
+  background: linear-gradient(135deg, #b03a2b, #d0573f);
+  box-shadow: 0 16rpx 40rpx rgba(176, 58, 43, 0.24);
+}
+
+.status-label {
+  font-size: 21rpx;
+  opacity: 0.82;
+  letter-spacing: 2rpx;
+}
+
+.status-title {
+  margin-top: 10rpx;
+  font-size: 44rpx;
+  font-weight: 700;
+}
+
+.status-desc {
+  margin-top: 12rpx;
+  font-size: 23rpx;
+  line-height: 1.6;
+  opacity: 0.92;
+}
+
+.progress-card {
+  margin-top: 24rpx;
+  padding: 8rpx 28rpx;
+  background: #ffffff;
+  border-radius: 24rpx;
+  box-shadow: 0 10rpx 30rpx rgba(18, 59, 54, 0.06);
+}
+
+.progress-item {
+  padding: 24rpx 0;
+}
+
+.progress-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.progress-name {
+  color: #17231f;
+  font-size: 27rpx;
+  font-weight: 600;
+}
+
+.progress-num {
+  color: #2f6f5c;
+  font-size: 28rpx;
+  font-weight: 700;
+}
+
+.progress-desc {
+  margin-top: 8rpx;
+  color: #8b9590;
+  font-size: 21rpx;
+  line-height: 1.5;
+}
+
+.progress-divider {
+  height: 1rpx;
+  background: #edf0ec;
+}
+
+.section-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin: 36rpx 8rpx 20rpx;
+}
+
+.section-title {
+  color: #17231f;
+  font-size: 32rpx;
+  font-weight: 700;
+}
+
+.section-caption {
+  color: #8a948f;
+  font-size: 22rpx;
+}
+
+.history-card {
+  margin-bottom: 20rpx;
+  padding: 26rpx 28rpx;
+  background: #ffffff;
+  border-radius: 24rpx;
+  box-shadow: 0 10rpx 30rpx rgba(18, 59, 54, 0.06);
+}
+
+.history-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.history-tag {
+  padding: 6rpx 16rpx;
+  font-size: 21rpx;
+  border-radius: 10rpx;
+}
+
+.tag-noShow {
+  color: #b03a2b;
+  background: #fdeeeb;
+}
+
+.tag-lateCancel {
+  color: #b4571f;
+  background: #fdf0e4;
+}
+
+.history-status {
+  color: #9aa4a0;
+  font-size: 22rpx;
+}
+
+.history-status.active {
+  color: #d0573f;
+  font-weight: 600;
+}
+
+.history-reason {
+  margin-top: 16rpx;
+  color: #17231f;
+  font-size: 27rpx;
+  font-weight: 600;
+}
+
+.history-row {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 12rpx;
+  font-size: 23rpx;
+}
+
+.history-label {
+  color: #8b9590;
+}
+
+.history-value {
+  color: #35413c;
+}
+
+.penalty-empty {
+  padding: 90rpx 20rpx;
+  text-align: center;
+}
+
+.empty-title {
+  color: #17231f;
+  font-size: 29rpx;
+  font-weight: 600;
+}
+
+.empty-desc {
+  margin-top: 12rpx;
+  color: #8b9590;
+  font-size: 23rpx;
+}
+
+.penalty-foot {
+  margin-top: 30rpx;
+  padding: 0 12rpx;
+  color: #a8b0ac;
+  font-size: 21rpx;
+  line-height: 1.6;
+  text-align: center;
+}

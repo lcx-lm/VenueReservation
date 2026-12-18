@@ -1,0 +1,156 @@
+/* pages/voucher/voucher.wxss */
+page {
+  background: #123b36;
+}
+
+.voucher-page {
+  min-height: 100vh;
+  padding: 40rpx 32rpx 60rpx;
+  box-sizing: border-box;
+  background: linear-gradient(180deg, #123b36 0%, #1b4b41 38%, #f7f6f2 38%, #f7f6f2 100%);
+}
+
+.voucher-card {
+  position: relative;
+  padding: 36rpx 32rpx 32rpx;
+  background: #ffffff;
+  border-radius: 28rpx;
+  box-shadow: 0 24rpx 60rpx rgba(9, 32, 27, 0.24);
+}
+
+.voucher-brand {
+  color: #9aa4a0;
+  font-size: 20rpx;
+  letter-spacing: 3rpx;
+}
+
+.voucher-venue {
+  margin-top: 14rpx;
+  color: #123b36;
+  font-size: 40rpx;
+  font-weight: 700;
+}
+
+.voucher-location {
+  margin-top: 8rpx;
+  color: #6b7671;
+  font-size: 23rpx;
+}
+
+.voucher-divider {
+  position: relative;
+  height: 1rpx;
+  margin: 30rpx -32rpx;
+  background: #e7ebe6;
+}
+
+.voucher-notch {
+  position: absolute;
+  top: -16rpx;
+  width: 32rpx;
+  height: 32rpx;
+  background: #f7f6f2;
+  border-radius: 50%;
+}
+
+.notch-left {
+  left: -16rpx;
+}
+
+.notch-right {
+  right: -16rpx;
+}
+
+.voucher-grid {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.voucher-cell {
+  display: flex;
+  flex-direction: column;
+  width: 50%;
+  margin-bottom: 24rpx;
+}
+
+.cell-label {
+  color: #9aa4a0;
+  font-size: 21rpx;
+}
+
+.cell-value {
+  margin-top: 8rpx;
+  color: #17231f;
+  font-size: 27rpx;
+  font-weight: 600;
+}
+
+.qr-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24rpx 0 8rpx;
+  background: #f7faf8;
+  border-radius: 22rpx;
+}
+
+.qr-canvas {
+  width: 360rpx;
+  height: 360rpx;
+}
+
+.qr-hint {
+  margin-top: 16rpx;
+  color: #8b9590;
+  font-size: 21rpx;
+}
+
+.qr-error {
+  margin-top: 16rpx;
+  color: #c0562a;
+  font-size: 22rpx;
+  font-weight: 500;
+}
+
+.voucher-code {
+  margin-top: 20rpx;
+  color: #6b7671;
+  font-size: 23rpx;
+  text-align: center;
+  letter-spacing: 2rpx;
+}
+
+.voucher-actions {
+  display: flex;
+  gap: 16rpx;
+  margin-top: 36rpx;
+}
+
+.voucher-button {
+  flex: 1;
+  height: 92rpx;
+  font-size: 25rpx;
+  font-weight: 600;
+  border-radius: 20rpx;
+}
+
+.voucher-button.ghost {
+  color: #2f6f5c;
+  background: #ffffff;
+  border: 1rpx solid #d9e4dc;
+}
+
+.voucher-button.primary {
+  color: #ffffff;
+  background: linear-gradient(135deg, #2f6f5c, #3d8b70);
+  box-shadow: 0 14rpx 30rpx rgba(47, 111, 92, 0.22);
+}
+
+.voucher-tip {
+  margin-top: 28rpx;
+  padding: 0 12rpx;
+  color: #8b9590;
+  font-size: 21rpx;
+  line-height: 1.7;
+  text-align: center;
+}

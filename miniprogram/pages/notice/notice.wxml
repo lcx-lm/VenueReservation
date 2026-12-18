@@ -1,0 +1,59 @@
+<!--pages/notice/notice.wxml-->
+<view class="notice-page">
+  <view class="notice-head">
+    <view class="notice-head-main">
+      <view class="notice-head-title">通知中心</view>
+      <view class="notice-head-sub">
+        共 {{list.length}} 条通知<text wx:if="{{unreadCount}}">，其中 {{unreadCount}} 条未读</text>
+      </view>
+    </view>
+    <view class="head-actions">
+      <view
+        wx:if="{{unreadCount && !manageMode}}"
+        class="read-all-btn"
+        bindtap="markAllRead"
+      >全部标记已读</view>
+      <view class="manage-btn {{manageMode ? 'active' : ''}}" bindtap="toggleManage">{{manageMode ? '完成' : '管理'}}</view>
+    </view>
+  </view>
+
+  <view wx:if="{{manageMode}}" class="manage-tip">管理模式：点击右侧「删除」可移除对应通知</view>
+
+  <view wx:if="{{list.length}}" class="notice-list">
+    <view
+      wx:for="{{list}}"
+      wx:key="id"
+      class="notice-item {{item.read ? 'read' : ''}}"
+      data-id="{{item.id}}"
+      bindtap="openDetail"
+    >
+      <view class="notice-row">
+        <view class="notice-tag tag-{{item.type}}">{{item.typeLabel}}</view>
+        <view class="notice-main">
+          <view class="notice-item-title">{{item.title}}</view>
+          <view class="notice-summary">{{item.summary}}</view>
+          <view class="notice-time">{{item.time}}</view>
+        </view>
+        <view wx:if="{{manageMode}}" class="notice-delete" data-id="{{item.id}}" catchtap="deleteItem">删除</view>
+        <view wx:else class="notice-side">
+          <view wx:if="{{!item.read}}" class="unread-dot"></view>
+          <view wx:else class="read-mark">已读</view>
+          <view class="notice-arrow">›</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:else class="notice-empty">
+    <view class="notice-empty-title">暂无通知</view>
+    <view class="notice-empty-desc">已删除的通知会从列表中隐藏</view>
+    <view wx:if="{{deletedCount}}" class="notice-empty-btn" bindtap="restoreNotices">恢复默认通知</view>
+  </view>
+
+  <view wx:if="{{manageMode && deletedCount}}" class="restore-bar">
+    <text class="restore-text">已删除 {{deletedCount}} 条通知</text>
+    <text class="restore-btn" bindtap="restoreNotices">恢复默认通知</text>
+  </view>
+
+  <view class="notice-foot">通知由场馆管理端统一发布</view>
+</view>

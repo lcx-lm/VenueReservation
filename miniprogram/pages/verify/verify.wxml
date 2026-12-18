@@ -1,0 +1,86 @@
+<!--pages/verify/verify.wxml-->
+<view class="verify-page">
+  <view class="verify-hero">
+    <view class="verify-mark">CAMPUS SPACE</view>
+    <view class="verify-title">{{editMode ? '申请修改身份信息' : '校园身份认证'}}</view>
+    <view class="verify-desc">{{editMode ? '提交申请后由管理员审核，审核通过后新信息才会生效' : '首次使用需绑定校园身份，用于预约记录、现场签到与违约统计'}}</view>
+  </view>
+
+  <view class="verify-card">
+    <view wx:if="{{editMode}}" class="edit-banner">当前身份信息已认证，修改需提交申请并经管理员审核；如涉及转专业、院系调整等，请上传证明材料。</view>
+
+    <view class="role-switch">
+      <view class="role-option {{role === 'student' ? 'active' : ''}}" data-role="student" bindtap="switchRole">学生</view>
+      <view class="role-option {{role === 'teacher' ? 'active' : ''}}" data-role="teacher" bindtap="switchRole">教职工</view>
+    </view>
+
+    <view class="verify-field">
+      <text class="field-label">姓名</text>
+      <input
+        class="field-input"
+        value="{{name}}"
+        maxlength="12"
+        placeholder="请输入真实姓名"
+        placeholder-class="field-placeholder"
+        bindinput="onNameInput"
+      />
+    </view>
+
+    <view class="verify-field">
+      <text class="field-label">{{role === 'teacher' ? '工号' : '学号'}}</text>
+      <input
+        class="field-input"
+        type="number"
+        value="{{studentId}}"
+        maxlength="12"
+        placeholder="{{role === 'teacher' ? '请输入教工号' : '请输入学号'}}"
+        placeholder-class="field-placeholder"
+        bindinput="onStudentIdInput"
+      />
+    </view>
+
+    <view class="verify-field">
+      <text class="field-label">{{role === 'teacher' ? '所属单位' : '学院'}}</text>
+      <picker
+        class="field-picker"
+        range="{{orgOptions}}"
+        value="{{collegeIndex < 0 ? 0 : collegeIndex}}"
+        bindchange="onCollegeChange"
+      >
+        <view class="field-input {{collegeIndex < 0 ? 'empty' : ''}}">
+          {{collegeIndex < 0 ? (role === 'teacher' ? '请选择所属单位' : '请选择学院') : orgOptions[collegeIndex]}}
+        </view>
+      </picker>
+    </view>
+
+    <view wx:if="{{role === 'student'}}" class="verify-field">
+      <text class="field-label">入学年份</text>
+      <picker
+        class="field-picker"
+        range="{{gradeOptions}}"
+        value="{{gradeIndex < 0 ? 0 : gradeIndex}}"
+        bindchange="onGradeChange"
+      >
+        <view class="field-input {{gradeIndex < 0 ? 'empty' : ''}}">
+          {{gradeIndex < 0 ? '请选择入学年份' : gradeOptions[gradeIndex] + ' 级'}}
+        </view>
+      </picker>
+    </view>
+
+    <view wx:if="{{editMode}}" class="verify-field">
+      <text class="field-label">证明材料（选填）</text>
+      <view class="material-grid">
+        <view wx:for="{{materials}}" wx:key="*this" class="material-item">
+          <image class="material-image" src="{{item}}" mode="aspectFill"></image>
+          <view class="material-remove" data-index="{{index}}" catchtap="removeMaterial">×</view>
+        </view>
+        <view wx:if="{{materials.length < 3}}" class="material-add" bindtap="chooseMaterials">＋</view>
+      </view>
+      <view class="material-hint">如转专业、院系调整等，可上传证明材料照片，最多 3 张</view>
+    </view>
+
+    <button class="verify-submit" bindtap="submit">{{editMode ? '提交修改申请' : '完成认证'}}</button>
+    <view wx:if="{{!editMode}}" class="verify-skip" bindtap="skipVerify">稍后认证，先去看看</view>
+    <view class="verify-foot">身份信息仅保存在本机，用于预约记录展示与签到核对</view>
+  </view>
+</view>

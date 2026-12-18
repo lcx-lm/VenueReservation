@@ -1,0 +1,58 @@
+<!--pages/voucher/voucher.wxml-->
+<view class="voucher-page" wx:if="{{record}}">
+  <view class="voucher-card">
+    <view class="voucher-brand">CAMPUS SPACE · 预约凭证</view>
+    <view class="voucher-venue">{{record.venueName}}</view>
+    <view class="voucher-location">{{record.location}}</view>
+
+    <view class="voucher-divider">
+      <view class="voucher-notch notch-left"></view>
+      <view class="voucher-notch notch-right"></view>
+    </view>
+
+    <view class="voucher-grid">
+      <view class="voucher-cell">
+        <text class="cell-label">使用日期</text>
+        <text class="cell-value">{{record.date}}</text>
+      </view>
+      <view class="voucher-cell">
+        <text class="cell-label">使用时段</text>
+        <text class="cell-value">{{record.startTime}}-{{record.endTime}}</text>
+      </view>
+      <view class="voucher-cell">
+        <text class="cell-label">预约人</text>
+        <text class="cell-value">{{record.name}}</text>
+      </view>
+      <view class="voucher-cell">
+        <text class="cell-label">参与人数</text>
+        <text class="cell-value">{{record.participants}} 人</text>
+      </view>
+      <view wx:if="{{checkInText}}" class="voucher-cell">
+        <text class="cell-label">签到时间</text>
+        <text class="cell-value">{{checkInText}}</text>
+      </view>
+      <view wx:if="{{checkOutText}}" class="voucher-cell">
+        <text class="cell-label">签退时间</text>
+        <text class="cell-value">{{checkOutText}}</text>
+      </view>
+    </view>
+
+    <view class="qr-wrap">
+      <canvas type="2d" id="qrCanvas" class="qr-canvas"></canvas>
+      <view wx:if="{{qrFailed}}" class="qr-error" bindtap="retryQr">二维码加载失败，点击重试</view>
+      <view wx:else class="qr-hint">到场出示此码，由场馆管理员扫码核销</view>
+    </view>
+
+    <view class="voucher-code">凭证号 {{code}}</view>
+  </view>
+
+  <view class="voucher-actions">
+    <button class="voucher-button ghost" bindtap="copyCode">复制凭证号</button>
+    <button class="voucher-button ghost" bindtap="saveQr">保存凭证</button>
+    <button class="voucher-button primary" bindtap="addToCalendar">加入日历</button>
+  </view>
+
+  <view class="voucher-tip">
+    请提前 {{checkInGraceBefore}} 分钟到场，开始后 {{noShowReleaseAfter}} 分钟仍未签到将自动释放并记一次爽约
+  </view>
+</view>

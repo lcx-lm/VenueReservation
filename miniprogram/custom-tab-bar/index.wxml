@@ -1,0 +1,19 @@
+<!--custom-tab-bar/index.wxml-->
+<view class="tab-bar">
+  <view class="tab-bar-inner">
+    <view class="tab-item" data-index="0" bindtap="switchTab">
+      <image class="tab-icon" src="{{selected === 0 ? list[0].activeIcon : list[0].icon}}" mode="aspectFit"></image>
+      <text class="tab-text {{selected === 0 ? 'active' : ''}}">{{list[0].text}}</text>
+    </view>
+
+    <view class="tab-quick" bindtap="quickBook">
+      <view class="quick-button">+</view>
+      <text class="quick-label">快速预约</text>
+    </view>
+
+    <view class="tab-item" data-index="1" bindtap="switchTab">
+      <image class="tab-icon" src="{{selected === 1 ? list[1].activeIcon : list[1].icon}}" mode="aspectFit"></image>
+      <text class="tab-text {{selected === 1 ? 'active' : ''}}">{{list[1].text}}</text>
+    </view>
+  </view>
+</view>

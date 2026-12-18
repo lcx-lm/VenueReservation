@@ -1,0 +1,76 @@
+/* custom-tab-bar/index.wxss */
+.tab-bar {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 100;
+  background: #ffffff;
+  border-top: 1rpx solid #eceee9;
+  box-shadow: 0 -8rpx 28rpx rgba(18, 59, 54, 0.07);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.tab-bar-inner {
+  display: flex;
+  align-items: center;
+  height: 108rpx;
+}
+
+.tab-item {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.tab-icon {
+  width: 44rpx;
+  height: 44rpx;
+}
+
+.tab-text {
+  margin-top: 6rpx;
+  color: #8a948f;
+  font-size: 20rpx;
+}
+
+.tab-text.active {
+  color: #123b36;
+  font-weight: 600;
+}
+
+.tab-quick {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  width: 190rpx;
+  height: 108rpx;
+  padding-bottom: 10rpx;
+}
+
+.quick-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 92rpx;
+  height: 92rpx;
+  margin-top: -46rpx;
+  background: linear-gradient(135deg, #123b36 0%, #2c7a63 100%);
+  color: #7ce3b5;
+  font-size: 56rpx;
+  font-weight: 300;
+  line-height: 1;
+  border: 6rpx solid #f7f6f2;
+  border-radius: 50%;
+  box-shadow: 0 10rpx 26rpx rgba(18, 59, 54, 0.26);
+}
+
+.quick-label {
+  margin-top: 4rpx;
+  color: #123b36;
+  font-size: 19rpx;
+  font-weight: 600;
+}

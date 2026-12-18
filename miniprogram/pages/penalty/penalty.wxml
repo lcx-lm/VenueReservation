@@ -1,0 +1,57 @@
+<!--pages/penalty/penalty.wxml-->
+<view class="penalty-page">
+  <view class="status-card {{limited ? 'limited' : ''}}">
+    <view class="status-label">当前预约状态</view>
+    <view class="status-title">{{limited ? '限制中' : '正常可预约'}}</view>
+    <view wx:if="{{limited}}" class="status-desc">因{{activeReason}}，限制预约至 {{untilText}}，到期自动解除</view>
+    <view wx:else class="status-desc">目前没有生效中的处罚，请继续保持按时签到</view>
+  </view>
+
+  <view class="progress-card">
+    <view class="progress-item">
+      <view class="progress-head">
+        <text class="progress-name">爽约</text>
+        <text class="progress-num">{{noShowProgress}}/{{limitCount}}</text>
+      </view>
+      <view class="progress-desc">预约后超时未签到被释放，累计 {{limitCount}} 次将限制预约 {{restrictDays}} 天</view>
+    </view>
+    <view class="progress-divider"></view>
+    <view class="progress-item">
+      <view class="progress-head">
+        <text class="progress-name">临近取消</text>
+        <text class="progress-num">{{lateCancelProgress}}/{{lateLimitCount}}</text>
+      </view>
+      <view class="progress-desc">距开始不足 {{latestCancelHours}} 小时取消计入，累计 {{lateLimitCount}} 次将限制预约 {{lateRestrictDays}} 天</view>
+    </view>
+  </view>
+
+  <view class="section-heading">
+    <text class="section-title">处罚记录</text>
+    <text class="section-caption">{{history.length}} 条</text>
+  </view>
+
+  <view wx:if="{{history.length}}" class="history-list">
+    <view wx:for="{{history}}" wx:key="id" class="history-card">
+      <view class="history-head">
+        <text class="history-tag tag-{{item.type}}">{{item.typeLabel}}</text>
+        <text class="history-status {{item.active ? 'active' : ''}}">{{item.statusText}}</text>
+      </view>
+      <view class="history-reason">{{item.reason}}，限制预约 {{item.days}} 天</view>
+      <view class="history-row">
+        <text class="history-label">触发时间</text>
+        <text class="history-value">{{item.triggerText}}</text>
+      </view>
+      <view class="history-row">
+        <text class="history-label">解除时间</text>
+        <text class="history-value">{{item.untilText}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view wx:else class="penalty-empty">
+    <view class="empty-title">暂无违约与处罚记录</view>
+    <view class="empty-desc">按时到场签到、提前取消预约，就不会产生记录</view>
+  </view>
+
+  <view class="penalty-foot">每累计 {{limitCount}} 次爽约或 {{lateLimitCount}} 次临近取消生成一条处罚，处罚记录永久保留可查</view>
+</view>

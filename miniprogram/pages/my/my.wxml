@@ -1,0 +1,223 @@
+<!--pages/my/my.wxml-->
+<view class="my-page">
+  <view class="my-content">
+    <view class="profile-card surface-card">
+      <view class="avatar-slot">
+        <image wx:if="{{profile.avatar}}" class="avatar-image" src="{{profile.avatar}}" mode="aspectFill"></image>
+        <view wx:else class="avatar-fallback"></view>
+        <button class="avatar-button" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar"></button>
+      </view>
+      <view class="profile-main">
+        <view class="profile-name-row">
+          <input
+            class="profile-nickname"
+            type="nickname"
+            value="{{profile.nickname}}"
+            placeholder="点击设置昵称"
+            placeholder-class="profile-placeholder"
+            bindblur="onNicknameBlur"
+            bindconfirm="onNicknameBlur"
+          />
+          <text class="profile-role">{{profile.roleLabel}}</text>
+          <text wx:if="{{profile.changePending}}" class="profile-pending">审核中</text>
+        </view>
+        <view class="profile-sub">{{profile.subText}}</view>
+        <view wx:if="{{profile.verified}}" class="profile-campus" bindtap="openProfileCampus">
+          <view class="profile-campus-lines">
+            <view class="campus-line">{{profile.campusLine1}}</view>
+            <view wx:if="{{profile.campusLine2}}" class="campus-line">{{profile.campusLine2}}</view>
+            <view wx:if="{{profile.changePending}}" class="campus-line pending-line">信息修改申请审核中 ›</view>
+          </view>
+          <text class="profile-campus-arrow">›</text>
+        </view>
+        <view wx:else class="profile-campus unverified" bindtap="goVerify">
+          <view class="profile-campus-lines">
+            <view class="campus-line">尚未完成身份认证</view>
+          </view>
+          <text class="verify-pill">去认证</text>
+          <text class="profile-campus-arrow">›</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="stats-card surface-card">
+      <view class="stat-item">
+        <text class="stat-value pending-color">{{pendingCount}}</text>
+        <text class="stat-name">待使用</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value using-color">{{usingCount}}</text>
+        <text class="stat-name">使用中</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value">{{doneCount}}</text>
+        <text class="stat-name">已完成</text>
+      </view>
+    </view>
+
+    <view wx:if="{{penalty.limited}}" class="penalty-card">
+      <view class="penalty-head">
+        <text class="penalty-badge">限制中</text>
+        <text class="penalty-title">你已被限制预约</text>
+      </view>
+      <view class="penalty-desc">因{{penalty.activeReason}}，限制预约至 {{penalty.untilText}}，到期自动解除。</view>
+    </view>
+    <view wx:else class="penalty-note">
+      爽约 {{penalty.noShowProgress}}/{{penalty.limitCount}} 次（满 {{penalty.limitCount}} 次限 {{penalty.restrictDays}} 天），临近取消 {{penalty.lateCancelProgress}}/{{penalty.lateLimitCount}} 次（满 {{penalty.lateLimitCount}} 次限 {{penalty.lateRestrictDays}} 天）
+    </view>
+    <view class="penalty-entry" bindtap="goPenalty">
+      <text>违约与处罚记录</text>
+      <text class="penalty-entry-arrow">›</text>
+    </view>
+
+    <view wx:if="{{nextBooking}}" class="next-card" data-id="{{nextBooking._id}}" bindtap="goDetail">
+      <view class="next-label"><view></view>下一场安排</view>
+      <view class="next-main">
+        <view class="next-date-block">
+          <text class="next-date">{{nextBooking.shortDate}}</text>
+          <text class="next-date-text">{{nextBooking.dateText}}</text>
+        </view>
+        <view class="next-info">
+          <view class="next-venue">{{nextBooking.venueName}}</view>
+          <view class="next-time">{{nextBooking.rangeText}}</view>
+          <view class="next-purpose">{{nextBooking.purposeText}} · {{nextBooking.participantsText}}</view>
+        </view>
+      </view>
+    </view>
+
+    <scroll-view class="filter-scroll" scroll-x enhanced show-scrollbar="{{false}}">
+      <view class="filter-row">
+        <view
+          wx:for="{{filters}}"
+          wx:key="key"
+          class="filter-tab {{activeFilter === item.key ? 'active' : ''}}"
+          data-key="{{item.key}}"
+          bindtap="switchFilter"
+        >{{item.label}}</view>
+      </view>
+    </scroll-view>
+
+    <view class="records-heading">
+      <text class="section-title">预约记录</text>
+      <text class="section-caption">{{list.length}} 条</text>
+    </view>
+
+    <view wx:if="{{loading && !allList.length}}" class="loading-panel">
+      <view class="loading-dot"></view>
+      <text>正在加载预约记录…</text>
+    </view>
+
+    <view wx:elif="{{list.length}}" class="record-list">
+      <view wx:for="{{list}}" wx:key="_id" class="record-card surface-card">
+        <view class="record-header">
+          <image class="record-image" src="{{item.venueImage}}" mode="aspectFill"></image>
+          <view class="record-venue-info">
+            <view class="record-name">{{item.venueName}}</view>
+            <view class="record-location">{{item.location}}</view>
+          </view>
+          <text class="record-status status-{{item.status}}">{{item.statusText}}</text>
+        </view>
+
+        <view class="record-schedule">
+          <view class="schedule-cell">
+            <text class="record-label">使用日期</text>
+            <text class="record-schedule-value">{{item.dateText}} {{item.date}}</text>
+          </view>
+          <view class="schedule-cell schedule-cell-right">
+            <text class="record-label">使用时段</text>
+            <text class="record-schedule-value time-value">{{item.rangeText}}</text>
+          </view>
+        </view>
+
+        <view class="record-details">
+          <view class="detail-line">
+            <text class="record-label">预约用途</text>
+            <text class="detail-value">{{item.purposeText}}</text>
+          </view>
+          <view class="detail-line">
+            <text class="record-label">参与人数</text>
+            <text class="detail-value">{{item.participantsText}}</text>
+          </view>
+          <view class="detail-line">
+            <text class="record-label">联系人</text>
+            <text class="detail-value">{{item.name}} {{item.phone}}</text>
+          </view>
+          <view wx:if="{{item.showRemark}}" class="detail-line">
+            <text class="record-label">备注</text>
+            <text class="detail-value">{{item.remark}}</text>
+          </view>
+          <view wx:if="{{item.cancelReason}}" class="detail-line">
+            <text class="record-label">取消原因</text>
+            <text class="detail-value">{{item.cancelReason}}</text>
+          </view>
+        </view>
+
+        <view wx:if="{{item.cancelWarning}}" class="record-warning">
+          距开始不足 {{latestCancelHours}} 小时，现在取消将被记录为临近取消
+        </view>
+        <view wx:if="{{item.lateCancel && item.status === 'cancelled'}}" class="late-tag">临近取消</view>
+
+        <view class="record-actions">
+          <block wx:if="{{item.status === 'pending'}}">
+            <text wx:if="{{item.cancelLimitHint}}" class="checkin-hint">{{item.cancelLimitHint}}</text>
+            <text wx:elif="{{!item.canCheckIn && !item.canCancel}}" class="checkin-hint">预约已开始，等待系统释放</text>
+            <text wx:elif="{{!item.canCheckIn}}" class="checkin-hint">开始前 {{checkInGraceBefore}} 分钟可签到</text>
+            <view class="record-button voucher-button" data-id="{{item._id}}" bindtap="goVoucher">凭证</view>
+            <view wx:if="{{item.canCancel}}" class="record-button cancel-button" data-id="{{item._id}}" bindtap="cancelBooking">取消预约</view>
+            <view wx:if="{{item.canCheckIn}}" class="record-button signin-button" data-id="{{item._id}}" bindtap="signIn">立即签到</view>
+          </block>
+          <block wx:elif="{{item.status === 'using'}}">
+            <text wx:if="{{!item.canCheckOut}}" class="checkin-hint">使用中，结束后 {{checkOutGraceAfter}} 分钟内可签退</text>
+            <view class="record-button voucher-button" data-id="{{item._id}}" bindtap="goVoucher">凭证</view>
+            <view wx:if="{{item.canCheckOut}}" class="record-button signout-button" data-id="{{item._id}}" bindtap="signOut">签退</view>
+          </block>
+          <block wx:elif="{{item.status === 'cancelled'}}">
+            <view class="record-button delete-button" data-id="{{item._id}}" bindtap="deleteBooking">删除记录</view>
+          </block>
+          <block wx:elif="{{item.status === 'released'}}">
+            <text class="released-hint">超时未签到，已自动释放</text>
+            <view class="record-button delete-button" data-id="{{item._id}}" bindtap="deleteBooking">删除记录</view>
+          </block>
+          <block wx:else>
+            <text class="released-hint">使用已完成，欢迎再次预约</text>
+          </block>
+        </view>
+      </view>
+    </view>
+
+    <view wx:else class="empty-panel">
+      <view class="empty-calendar">
+        <view class="calendar-top"></view>
+        <view class="calendar-dot"></view>
+      </view>
+      <view class="empty-title">{{loadFailed ? '加载失败' : '暂无预约记录'}}</view>
+      <view class="empty-description">{{emptyText}}</view>
+      <button class="empty-action" bindtap="goIndex">去预约空间</button>
+    </view>
+
+    <view class="my-footer">预约记录仅当前微信用户可见</view>
+  </view>
+
+  <!-- 取消预约确认层：标题说明 + 取消原因输入 -->
+  <view wx:if="{{showCancelSheet}}" class="cancel-mask" catchtap="closeCancelSheet"></view>
+  <view wx:if="{{showCancelSheet}}" class="cancel-sheet">
+    <view class="cancel-title">确定要取消这条预约吗？</view>
+    <view class="cancel-sub">{{cancelTarget.venueName}} · {{cancelTarget.dateText}} {{cancelTarget.rangeText}}</view>
+    <view wx:if="{{cancelLate}}" class="cancel-warning">距开始不足 {{latestCancelHours}} 小时，本次取消会记录为临近取消</view>
+    <view class="cancel-label">取消原因</view>
+    <textarea
+      class="cancel-input"
+      value="{{cancelReasonInput}}"
+      placeholder="请填写取消原因，便于管理员了解情况（选填）"
+      placeholder-class="cancel-placeholder"
+      maxlength="80"
+      bindinput="onCancelReasonInput"
+    />
+    <view class="cancel-actions">
+      <view class="cancel-btn ghost" bindtap="closeCancelSheet">再想想</view>
+      <view class="cancel-btn danger" bindtap="confirmCancel">确认取消</view>
+    </view>
+  </view>
+
+  <!-- 校园信息修改需提交申请，由管理员审核（在认证页填写并上传证明材料） -->
+</view>
